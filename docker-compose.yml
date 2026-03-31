@@ -1,0 +1,44 @@
+
+services:
+
+  postgres:
+    image: postgres:15
+    container_name: monitoramento_db
+    restart: always
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: monitoramento
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  api:
+    build: ./api
+    container_name: monitoramento_api
+    restart: always
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+    environment:
+      DB_HOST: postgres
+      DB_NAME: monitoramento
+      DB_USER: admin
+      DB_PASS: admin
+      API_TOKEN: meu_token_super_secreto
+
+  dashboard:
+    build: ./dashboard
+    container_name: monitoramento_dashboard
+    restart: always
+    ports:
+      - "8501:8501"
+    depends_on:
+      - api
+    environment:
+      API_URL: http://api:8000/dados
+
+volumes:
+  postgres_data:

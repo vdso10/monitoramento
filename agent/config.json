@@ -1,0 +1,7 @@
+{
+  "api_url": "http://localhost:8000/dados",
+  "token": "meu_token_super_secreto",
+  "empresa": "MinhaEmpresa",
+  "ambiente": "PROD",
+  "intervalo": 5
+}
